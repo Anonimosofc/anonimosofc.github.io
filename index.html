@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonimos | Official Indie Rock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Spline+Sans+Mono:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0d0d0f;
+            --panel-bg: #141417;
+            --raw-red: #ff3333;
+            --sketch-white: #f5f5f7;
+            --sub-gray: #8a8a98;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--sketch-white);
+            font-family: 'Spline Sans Mono', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .scribble-font {
+            font-family: 'Permanent Marker', cursive;
+            letter-spacing: 1px;
+        }
+
+        .sketch-spiral-right {
+            position: fixed;
+            top: 10%;
+            right: -5%;
+            width: 450px;
+            height: 450px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sketch-spiral-left {
+            position: fixed;
+            bottom: 5%;
+            left: -8%;
+            width: 500px;
+            height: 500px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            background-color: rgba(13, 13, 15, 0.95);
+            border-bottom: 3px dashed var(--raw-red);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            color: var(--sketch-white);
+            text-transform: uppercase;
+            transform: rotate(-1.5deg);
+            text-shadow: 2px 3px 0px var(--raw-red);
+        }
+
+        nav a {
+            color: var(--sub-gray);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--raw-red);
+            text-decoration: line-through;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .star-divider {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .drawn-star {
+            width: 35px;
+            height: 35px;
+            transform: rotate(5deg);
+        }
+
+        .hero h1 {
+            font-size: 7.5rem;
+            text-transform: uppercase;
+            line-height: 0.85;
+            color: var(--sketch-white);
+            margin-bottom: 25px;
+            transform: rotate(-0.5deg);
+            text-shadow: 5px 5px 0px var(--raw-red);
+        }
+
+        .hero p {
+            font-family: 'Special Elite', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--sub-gray);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-profile {
+            display: inline-flex;
+            align-items: center;
+            background-color: transparent;
+            color: var(--sketch-white);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 3px solid var(--sketch-white);
+            box-shadow: 5px 5px 0px var(--raw-red);
+            transition: all 0.2s ease;
+        }
+
+        .btn-profile:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--sketch-white);
+            background-color: var(--raw-red);
+            border-color: var(--raw-red);
+        }
+
+        .about {
+            padding: 90px 12%;
+            background-color: var(--panel-bg);
+            border-top: 3px dashed #26262b;
+            border-bottom: 3px dashed #26262b;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--sketch-white);
+        }
+
+        .about p {
+            font-family: 'Special Elite', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--sub-gray);
+            max-width: 800px;
+            margin: 25px auto;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tag-item {
+            border: 2px solid var(--sub-gray);
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(1deg);
+        }
+
+        .tag-item:nth-child(even) {
+            transform: rotate(-2deg);
+            border-color: var(--raw-red);
+            color: var(--raw-red);
+        }
+
+        .tracks {
+            padding: 100px 12%;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .track-wrapper {
+            max-width: 750px;
+            margin: 50px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .track-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--panel-bg);
+            padding: 20px 30px;
+            border: 2px solid #26262b;
+            position: relative;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .track-card:hover {
+            transform: scale(1.01) rotate(0.5deg);
+            border-color: var(--raw-red);
+        }
+
+        .track-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .track-idx {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.8rem;
+            color: var(--raw-red);
+        }
+
+        .track-cover {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border: 2px solid #26262b;
+            background-color: #0d0d0f;
+            transition: border-color 0.2s;
+        }
+
+        .track-card:hover .track-cover {
+            border-color: var(--raw-red);
+        }
+
+        .track-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .track-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .track-artists {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            color: var(--sub-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
+        }
+
+        .link-play {
+            color: var(--sketch-white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--raw-red);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .link-play:hover {
+            color: var(--raw-red);
+            border-color: var(--sketch-white);
+        }
+
+        footer {
+            background-color: #08080a;
+            padding: 45px 20px;
+            text-align: center;
+            border-top: 3px dashed #141417;
+            font-size: 0.85rem;
+            color: #52525b;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4.2rem; }
+            .section-title { font-size: 2.5rem; }
+            .track-card { flex-direction: column; gap: 15px; text-align: center; }
+            .track-meta { flex-direction: column; gap: 15px; }
+            .track-text { text-align: center; }
+            .about p { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="sketch-spiral-right" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,50 C58,42 42,35 36,48 C28,62 58,70 66,50 C76,26 30,18 18,48 C4,82 72,94 88,50 C106,4 10,-4 2,46" fill="none" stroke="#ff3333" stroke-width="0.8" stroke-linecap="round"/>
+    </svg>
+    <svg class="sketch-spiral-left" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,50 C42,58 35,42 48,36 C62,28 70,58 50,66 C26,76 18,30 48,18 C82,4 94,72 50,88 C4,106 -4,10 46,2" fill="none" stroke="#ff3333" stroke-width="0.6" stroke-linecap="round"/>
+    </svg>
+
+    <header>
+        <div class="logo scribble-font">Anonimos</div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#populares">Músicas</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="star-divider">
+            <svg class="drawn-star" viewBox="0 0 24 24" fill="none" stroke="#ff3333" stroke-width="1.5">
+                <path d="M12,2 L15,9 L22,9 L16.5,13.5 L18.5,21 L12,16.5 L5.5,21 L7.5,13.5 L2,9 L9,9 Z" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M11,4 L14,9.5 M6.5,10 L11,5" stroke-linecap="round"/>
+            </svg>
+            <svg class="drawn-star" viewBox="0 0 24 24" fill="none" stroke="#ff3333" stroke-width="1.5" style="transform: rotate(-15deg); width: 25px;">
+                <path d="M12,2 L15,9 L22,9 L16.5,13.5 L18.5,21 L12,16.5 L5.5,21 L7.5,13.5 L2,9 L9,9 Z" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <svg class="drawn-star" viewBox="0 0 24 24" fill="none" stroke="#ff3333" stroke-width="1.5" style="transform: rotate(25deg);">
+                <path d="M12,2 L15,9 L22,9 L16.5,13.5 L18.5,21 L12,16.5 L5.5,21 L7.5,13.5 L2,9 L9,9 Z" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M12.5,3 L15.5,8.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+        
+        <h1 class="scribble-font">Anonimos</h1>
+        <p>Distorções rústicas, caminhos melódicos imersivos e a pura essência do Indie Rock underground.</p>
+        
+        <a href="https://open.spotify.com/artist/1P6YOQkOeBNlPo9Af2S0JE?si=dua_3tFIQpicm-_I0BNU8w" target="_blank" class="btn-profile">
+            Ver Perfil Completo
+        </a>
+    </section>
+
+    <section id="sobre" class="about">
+        <h2 class="section-title scribble-font">Sobre Mim</h2>
+        <p>
+            Luiz Henrique, conhecido artisticamente como Anonimos, é um artista independente de São José dos Campos que iniciou sua carreira profissional em 2025. Produzindo suas próprias faixas no FL Studio, o projeto se dedica aos gêneros Indie Rock e Shoegaze, focando em letras sobre superação, vida e reflexão. Suas músicas mais recentes e populares incluem "Você Partiu", "Não Sou Inocente" e "Não Somos Iguais", explorando temas densos como a ruptura de relacionamentos e a busca por autenticidade. O projeto utiliza uma estética "faça você mesmo" (DIY) para divulgar a arte e manter uma conexão próxima e sincera com o público.
+        </p>
+        <div class="tags">
+            <div class="tag-item">Indie Rock</div>
+            <div class="tag-item">Shoegaze</div>
+            <div class="tag-item">Alternative</div>
+            <div class="tag-item">Dusted Lo-Fi</div>
+        </div>
+    </section>
+
+    <section id="populares" class="tracks">
+        <h2 class="section-title scribble-font">Mais Ouvidas</h2>
+        <div class="star-divider" style="margin-bottom: 10px;">
+            <svg class="drawn-star" viewBox="0 0 24 24" fill="none" stroke="#ff3333" stroke-width="1.5" style="width: 20px;"><path d="M12,2 L15,9 L22,9 L16.5,13.5 L18.5,21 L12,16.5 L5.5,21 L7.5,13.5 L2,9 L9,9 Z"/></svg>
+        </div>
+        
+        <div class="track-wrapper">
+            
+            <div class="track-card">
+                <div class="track-meta">
+                    <span class="track-idx">01</span>
+                    <img src="capa-guitarras.png" alt="Capa Você Partiu" class="track-cover">
+                    <div class="track-text">
+                        <span class="track-title">Você Partiu</span>
+                        <span class="track-artists">Anonimos, cauiquee, Sazz</span>
+                    </div>
+                </div>
+                <a href="https://open.spotify.com/track/63X4Lgp2VScHOaJF3mvOQw?si=13oZMsX7TRGMCIK8MfCJqg" target="_blank" class="link-play">OUVIR MÚSICA</a>
+            </div>
+
+            <div class="track-card">
+                <div class="track-meta">
+                    <span class="track-idx">02</span>
+                    <img src="capa-guitarras.png" alt="Capa Não Sou Inocente" class="track-cover">
+                    <div class="track-text">
+                        <span class="track-title">Não Sou Inocente</span>
+                        <span class="track-artists">Anonimos, cauiquee, Sazz</span>
+                    </div>
+                </div>
+                <a href="https://open.spotify.com/track/0CkSVAsbk1cmuIsWJHIcfv?si=Z1xRF8ksQ_CFWO2u5yoKBA" target="_blank" class="link-play">OUVIR MÚSICA</a>
+            </div>
+
+            <div class="track-card">
+                <div class="track-meta">
+                    <span class="track-idx">03</span>
+                    <img src="capa-quarto.jpg" alt="Capa Não Somos Iguais" class="track-cover">
+                    <div class="track-text">
+                        <span class="track-title">Não Somos Iguais</span>
+                        <span class="track-artists">Anonimos, Treia</span>
+                    </div>
+                </div>
+                <a href="https://open.spotify.com/track/3xht7VlpKjqFHGrBApAlGC?si=NyZCNelMQW6GuNuYzTqCXA" target="_blank" class="link-play">OUVIR MÚSICA</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Anonimos. Feito de forma independente.</p>
+    </footer>
+
+</body>
+</html>
